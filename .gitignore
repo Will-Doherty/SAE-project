@@ -1,0 +1,30 @@
+# Python environments and caches
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+/build/
+/dist/
+
+# Training outputs
+/checkpoints/
+/model_weights/
+/loss_curves.png
+*.pt
+*.pt.tmp
+*.safetensors
+
+# Local configuration and metadata
+/.env
+/.env.*
+!/.env.example
+/.claude/
+/.codex/
+/.agents/
+/.aws/
+/.vastaiignore
+/agent_docs/
+.DS_Store

@@ -1,0 +1,37 @@
+[project]
+name = "sae"
+version = "0.1.0"
+description = "Train a sparse autoencoder on GPT-2 residual stream activations"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets",
+    "tiktoken",
+    "numpy<2",
+    "transformers==5.1.0",
+    "matplotlib",
+]
+
+[dependency-groups]
+cpu = ["torch>=2.10"]
+cuda = ["torch==2.10.0; sys_platform == 'linux'"]
+
+[tool.uv]
+default-groups = ["cpu"]
+conflicts = [[{ group = "cpu" }, { group = "cuda" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", group = "cpu", marker = "sys_platform != 'darwin'" },
+    { index = "pytorch-cuda", group = "cuda", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
