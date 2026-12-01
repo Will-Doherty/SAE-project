@@ -11,9 +11,9 @@ __pycache__/
 
 # Training outputs
 /checkpoints/
-/model_weights/
 /loss_curves.png
 *.pt
+!/model_weights/*.pt
 *.pt.tmp
 *.safetensors
 
